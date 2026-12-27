@@ -25,38 +25,26 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="sidebar">
-    <div class="sidebar-head">
+  <header class="topbar">
+    <div class="topbar-head">
       <a class="handle" href="index.html"><span class="dot" data-live="false" aria-hidden="true">●</span>skippers_ds</a>
     </div>
     <nav class="nav" aria-label="Main">
       <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="games.html" aria-current="page">Games</a></li>
-          <li><a href="clips.html">Clips</a></li>
-          <li><a href="links.html">Links</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html" aria-current="page">Games</a></li>
+        <li><a href="clips.html">Clips</a></li>
+        <li><a href="links.html">Links</a></li>
       </ul>
     </nav>
-    <div class="sidebar-foot">
-      <div class="seal">
-        <!-- gear-seal -->
-        <svg class="art draw gear-seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-          <path class="line" d="M19.72 5.15L20.31 1.07L23.69 1.07L24.28 5.15L27.25 5.83L29.56 2.41L32.61 3.88L31.37 7.81L33.75 9.71L37.31 7.62L39.42 10.27L36.59 13.28L37.92 16.03L42.03 15.69L42.78 18.99L38.93 20.48L38.93 23.52L42.78 25.01L42.03 28.31L37.92 27.97L36.59 30.72L39.42 33.73L37.31 36.38L33.75 34.29L31.37 36.19L32.61 40.12L29.56 41.59L27.25 38.17L24.28 38.85L23.69 42.93L20.31 42.93L19.72 38.85L16.75 38.17L14.44 41.59L11.39 40.12L12.63 36.19L10.25 34.29L6.69 36.38L4.58 33.73L7.41 30.72L6.08 27.97L1.97 28.31L1.22 25.01L5.07 23.52L5.07 20.48L1.22 18.99L1.97 15.69L6.08 16.03L7.41 13.28L4.58 10.27L6.69 7.62L10.25 9.71L12.63 7.81L11.39 3.88L14.44 2.41L16.75 5.83Z" pathLength="1" style="--i:0"/>
-          <circle class="line" cx="22" cy="22" r="12" pathLength="1" style="--i:1"/>
-          <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
-          <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
-        </svg>
-      </div>
-      <div class="sidebar-toggle">
-        <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
-          <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
-          <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
-          <span class="toggle-label">Light theme</span>
-          <span class="toggle-state when-dark">Off</span>
-          <span class="toggle-state when-light">On</span>
-        </button>
-      </div>
-      <p class="build">build 0.1.0 — frontend only</p>
+    <div class="topbar-toggle">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+        <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
+        <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+        <span class="toggle-label">Light theme</span>
+        <span class="toggle-state when-dark">Off</span>
+        <span class="toggle-state when-light">On</span>
+      </button>
     </div>
   </header>
 
@@ -69,31 +57,59 @@
 
       <section class="section" aria-labelledby="library">
         <h2 id="library">Library</h2>
-        <div class="grid grid-3">
+        <div class="grid grid-games">
           <article class="card card-game" id="factorio">
-            <h3>Factorio</h3>
-            <p class="card-text">TODO: one line about Factorio.</p>
-            <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+            <img class="card-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/427520/library_hero.jpg" alt="" width="1920" height="620" style="object-position: 50% 50%">
+            <div class="card-body">
+              <h3>Factorio</h3>
+              <p class="card-text">TODO: one line about Factorio.</p>
+              <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+            </div>
           </article>
           <article class="card card-game" id="minecraft">
-            <h3>Minecraft</h3>
-            <p class="card-text">TODO: one line about Minecraft.</p>
-            <p class="card-meta label"><span>Sandbox</span><span>TODO h</span><span>TODO</span></p>
+            <!-- Minecraft is not on Steam, so this one is original line art. -->
+            <div class="card-art card-art-line">
+              <svg class="art draw" width="240" height="140" viewBox="0 0 240 140" aria-hidden="true">
+                <path class="line" d="M70.5 40.5L110.5 20.5L150.5 40.5L110.5 60.5Z" pathLength="1" style="--i:0"/>
+                <path class="line" d="M70.5 40.5V90.5L110.5 110.5L150.5 90.5V40.5" pathLength="1" style="--i:1"/>
+                <path class="line" d="M110.5 60.5V110.5" pathLength="1" style="--i:2"/>
+                <path class="line" d="M70.5 65.5L110.5 85.5L150.5 65.5" pathLength="1" style="--i:3"/>
+                <path class="line" d="M90.5 50.5V75.5M130.5 50.5V75.5M100.5 80.5V105.5M140.5 70.5V95.5" pathLength="1" style="--i:4"/>
+                <path class="line" d="M150.5 110.5L196.5 64.5L202.5 70.5L156.5 116.5Z" pathLength="1" style="--i:5"/>
+                <path class="line" d="M168.5 46.5C188.5 42.5 224.5 78.5 220.5 98.5L212.5 92.5C208.5 78.5 188.5 58.5 174.5 54.5Z" pathLength="1" style="--i:6"/>
+                <path class="line thin" d="M60.5 44V88M56 40.5H65M56 90.5H65" pathLength="1" style="--i:7"/>
+                <text x="52" y="69" text-anchor="end">1 m</text>
+              </svg>
+            </div>
+            <div class="card-body">
+              <h3>Minecraft</h3>
+              <p class="card-text">TODO: one line about Minecraft.</p>
+              <p class="card-meta label"><span>Sandbox</span><span>TODO h</span><span>TODO</span></p>
+            </div>
           </article>
           <article class="card card-game" id="valheim">
-            <h3>Valheim</h3>
-            <p class="card-text">TODO: one line about Valheim.</p>
-            <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+            <img class="card-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/892970/library_hero.jpg" alt="" width="1920" height="620" style="object-position: 72% 50%">
+            <div class="card-body">
+              <h3>Valheim</h3>
+              <p class="card-text">TODO: one line about Valheim.</p>
+              <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+            </div>
           </article>
           <article class="card card-game" id="7-days-to-die">
-            <h3>7 Days to Die</h3>
-            <p class="card-text">TODO: one line about 7 Days to Die.</p>
-            <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+            <img class="card-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_hero.jpg" alt="" width="1920" height="620" style="object-position: 50% 50%">
+            <div class="card-body">
+              <h3>7 Days to Die</h3>
+              <p class="card-text">TODO: one line about 7 Days to Die.</p>
+              <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+            </div>
           </article>
           <article class="card card-game" id="satisfactory">
-            <h3>Satisfactory</h3>
-            <p class="card-text">TODO: one line about Satisfactory.</p>
-            <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+            <img class="card-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/526870/library_hero.jpg" alt="" width="1920" height="620" style="object-position: 12% 50%">
+            <div class="card-body">
+              <h3>Satisfactory</h3>
+              <p class="card-text">TODO: one line about Satisfactory.</p>
+              <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+            </div>
           </article>
         </div>
         <!-- Shows by itself when the grid above has no cards. -->
@@ -128,7 +144,16 @@
     </main>
 
     <footer class="footer">
-      <p>skippers_ds</p>
+      <div class="footer-mark">
+        <!-- gear-seal -->
+        <svg class="art draw gear-seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <path class="line" d="M19.72 5.15L20.31 1.07L23.69 1.07L24.28 5.15L27.25 5.83L29.56 2.41L32.61 3.88L31.37 7.81L33.75 9.71L37.31 7.62L39.42 10.27L36.59 13.28L37.92 16.03L42.03 15.69L42.78 18.99L38.93 20.48L38.93 23.52L42.78 25.01L42.03 28.31L37.92 27.97L36.59 30.72L39.42 33.73L37.31 36.38L33.75 34.29L31.37 36.19L32.61 40.12L29.56 41.59L27.25 38.17L24.28 38.85L23.69 42.93L20.31 42.93L19.72 38.85L16.75 38.17L14.44 41.59L11.39 40.12L12.63 36.19L10.25 34.29L6.69 36.38L4.58 33.73L7.41 30.72L6.08 27.97L1.97 28.31L1.22 25.01L5.07 23.52L5.07 20.48L1.22 18.99L1.97 15.69L6.08 16.03L7.41 13.28L4.58 10.27L6.69 7.62L10.25 9.71L12.63 7.81L11.39 3.88L14.44 2.41L16.75 5.83Z" pathLength="1" style="--i:0"/>
+          <circle class="line" cx="22" cy="22" r="12" pathLength="1" style="--i:1"/>
+          <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
+          <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
+        </svg>
+        <p>skippers_ds<br>build 0.2.0 — frontend only</p>
+      </div>
       <a href="#content">Back to top</a>
     </footer>
   </div>

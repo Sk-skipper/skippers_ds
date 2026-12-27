@@ -22,6 +22,7 @@ SUBSTACK = "https://skskipper.substack.com/feed"
 LASTFM = "https://ws.audioscrobbler.com/2.0/"
 LASTFM_USER = "SK_skipper"
 LIMIT = 5
+NO_COVER = "2a96cbd8b46e442fc41c2b86b821562f"  # Last.fm's grey star
 
 
 def get(url):
@@ -40,6 +41,12 @@ def fields(item):
     return {child.tag.split("}")[-1]: (child.text or "").strip() for child in item}
 
 
+def picture(markup):
+    """First image address inside a feed entry's HTML."""
+    found = re.search(r'<img[^>]+src="([^"]+)"', markup)
+    return html.unescape(found.group(1)) if found else ""
+
+
 def watched():
     for item in ET.fromstring(get(LETTERBOXD)).iter("item"):
         film = fields(item)
@@ -53,13 +60,15 @@ def watched():
             note.append("%g/5" % float(film["memberRating"]))
         if film.get("watchedDate"):
             note.append(day(datetime.strptime(film["watchedDate"], "%Y-%m-%d")))
-        yield title, " · ".join(note), film.get("link", "")
+        yield title, " · ".join(note), film.get("link", ""), picture(film.get("description", ""))
 
 
 def written():
     for item in ET.fromstring(get(SUBSTACK)).iter("item"):
         post = fields(item)
-        yield post["title"], day(parsedate_to_datetime(post["pubDate"])), post.get("link", "")
+        cover = item.find("enclosure")
+        image = cover.get("url", "") if cover is not None else ""
+        yield post["title"], day(parsedate_to_datetime(post["pubDate"])), post.get("link", ""), image
 
 
 def played():
@@ -74,21 +83,29 @@ def played():
         if "date" not in track:
             continue  # playing right now; it would be stale by the time anyone reads it
         when = datetime.fromtimestamp(int(track["date"]["uts"]), timezone.utc)
-        yield "%s — %s" % (track["name"], track["artist"]["#text"]), day(when), track["url"]
+        covers = [image["#text"] for image in track.get("image", []) if image["size"] == "large"]
+        image = covers[0] if covers and NO_COVER not in covers[0] else ""
+        yield "%s — %s" % (track["name"], track["artist"]["#text"]), day(when), track["url"], image
 
 
 def rows(entries):
     out = []
-    for title, note, link in entries:
+    for title, note, link, image in entries:
         if not link.startswith("https://"):
             continue
+        art = '<span class="thumb-art"></span>'
+        if image.startswith("https://"):
+            art = '<img class="thumb-art" src="%s" alt="" loading="lazy">' % html.escape(image)
         out.append(
             '              <li>\n'
-            '                <a class="row" href="%s" target="_blank" rel="noopener">\n'
-            '                  <span class="row-name">%s</span>\n'
-            '                  <span class="row-value">%s</span>\n'
+            '                <a class="row row-thumb" href="%s" target="_blank" rel="noopener">\n'
+            '                  %s\n'
+            '                  <span class="row-text">\n'
+            '                    <span class="row-name">%s</span>\n'
+            '                    <span class="row-value">%s</span>\n'
+            '                  </span>\n'
             '                </a>\n'
-            '              </li>' % (html.escape(link), html.escape(title), html.escape(note)))
+            '              </li>' % (html.escape(link), art, html.escape(title), html.escape(note)))
         if len(out) == LIMIT:
             break
     return "\n".join(out)

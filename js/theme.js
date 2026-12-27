@@ -1,4 +1,4 @@
-// theme.js — theme toggle, persistence, nav active state, one-time line-art draw-in.
+// theme.js — theme toggle, persistence, nav active state, one-time line-art draw-in, embeds.
 // The saved theme is first applied by the inline script in each page's <head>.
 (function () {
   "use strict";
@@ -49,6 +49,17 @@
       apply(localStorage.getItem(KEY));
     } catch (e) {}
   });
+
+  // Stream and chat frames. They need a real web address, so from disk the note stays instead.
+  if (/^https?:$/.test(location.protocol)) {
+    document.querySelectorAll("iframe[data-src]").forEach(function (frame) {
+      var src = frame.getAttribute("data-src");
+      // Twitch only plays on a page that names its own host.
+      if (frame.hasAttribute("data-parent")) src += "&parent=" + location.hostname;
+      frame.src = src;
+      frame.hidden = false;
+    });
+  }
 
   // Line art draws itself in once, the first time it scrolls into view.
   // Without this script, or with reduced motion, the art is simply already drawn.

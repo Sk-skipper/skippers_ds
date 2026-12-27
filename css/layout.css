@@ -1,4 +1,4 @@
-/* layout.css — shell, sidebar, main column, responsive. */
+/* layout.css — shell, top bar, full-width content, responsive. */
 
 /* Skip link: parked above the viewport until focused. */
 .skip-link {
@@ -26,29 +26,30 @@
   background: var(--page);
 }
 
-/* Sidebar */
-.sidebar {
-  position: fixed;
-  inset: 0 auto 0 0;
+/* Top bar */
+.topbar {
+  position: sticky;
+  top: 0;
   z-index: 10;
   display: flex;
-  flex-direction: column;
-  width: var(--sidebar-width);
-  border-right: var(--line);
+  align-items: stretch;
+  min-height: var(--topbar-height);
+  border-bottom: var(--line);
   background: var(--panel);
-  overflow-y: auto;
 }
 
-.sidebar-head {
-  padding: var(--space-5) var(--space-3);
-  border-bottom: var(--line);
+.topbar-head {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-4);
+  border-right: var(--line);
 }
 
 .handle {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 0 var(--space-3);
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius);
   font-size: var(--type-body);
   font-variant-caps: small-caps;
@@ -65,26 +66,38 @@
   background: var(--hairline);
 }
 
+/* Scrolls sideways when the items don't fit. */
 .nav {
-  padding: var(--space-3);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.nav::-webkit-scrollbar {
+  display: none;
 }
 
 .nav ul {
   display: flex;
-  flex-direction: column;
   gap: var(--space-1);
 }
 
 .nav a {
   display: block;
-  padding: var(--space-2) var(--space-3);
-  border-left: 2px solid transparent;
+  padding: var(--space-2) var(--space-4) 6px;
+  border-bottom: 2px solid transparent;
   border-radius: var(--radius);
   color: var(--text-secondary);
   font-size: var(--type-ui);
   letter-spacing: var(--tracking-label);
   line-height: var(--leading-ui);
   text-transform: uppercase;
+  white-space: nowrap;
   transition: background-color var(--fast), color var(--fast);
 }
 
@@ -98,47 +111,33 @@
 }
 
 .nav a[aria-current="page"] {
-  border-left-color: var(--text);
+  border-bottom-color: var(--text);
   color: var(--text);
 }
 
-.sidebar-foot {
-  margin-top: auto;
-  border-top: var(--line);
+.topbar-toggle {
+  display: flex;
+  align-items: center;
+  padding: var(--space-2);
+  border-left: var(--line);
 }
 
-.seal {
-  padding: var(--space-4) var(--space-5);
-  border-bottom: var(--line);
-}
-
-.sidebar-toggle {
-  padding: var(--space-3);
-}
-
-.build {
-  padding: var(--space-3) var(--space-5);
-  border-top: var(--line);
-  color: var(--text-muted);
-  font-size: var(--type-label);
-  line-height: var(--leading-ui);
-}
-
-/* Main column */
+/* Content runs the full width of the window. */
 .column {
   display: flex;
   flex-direction: column;
-  max-width: var(--column-width);
-  min-height: 100vh;
-  margin-left: var(--sidebar-width);
-  border-right: var(--line);
+  min-height: calc(100vh - var(--topbar-height) - 1px);
+}
+
+html {
+  scroll-padding-top: calc(var(--topbar-height) + var(--space-4));
 }
 
 main {
   flex: 1;
 }
 
-/* Content area. Each one is closed off by a hairline across the full column. */
+/* Content area. Each one is closed off by a hairline across the full page. */
 .section {
   padding: var(--space-8) var(--gutter);
 }
@@ -163,7 +162,7 @@ main {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 500px;
+  min-height: 400px;
   overflow: hidden;
 }
 
@@ -226,12 +225,26 @@ main {
   border: var(--line);
 }
 
-.grid-3 {
+/* Three games on top, two wide ones beneath: five cards with no empty cell. */
+.grid-games {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.grid-games > * {
+  grid-column: span 2;
+}
+
+.grid-games > :nth-child(n + 4) {
+  grid-column: span 3;
+}
+
+.grid-clips {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+/* Player takes the room, chat keeps a fixed readable width. */
+.stage {
+  grid-template-columns: minmax(0, 1fr) 360px;
 }
 
 .strip {
@@ -247,13 +260,20 @@ main {
 .footer {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: var(--space-2) var(--space-5);
+  gap: var(--space-4) var(--space-5);
   padding: var(--space-5) var(--gutter);
   border-top: var(--line);
   color: var(--text-muted);
   font-size: var(--type-label);
   line-height: var(--leading-ui);
+}
+
+.footer-mark {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
 }
 
 .footer a {
@@ -270,101 +290,41 @@ main {
   background: var(--hairline);
 }
 
-/* Sidebar still showing, column getting narrow */
 @media (max-width: 1099.98px) {
-  .feeds {
-    grid-auto-flow: row;
+  .grid-clips {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .stage {
+    grid-template-columns: minmax(0, 1fr) 300px;
+  }
+}
+
+@media (max-width: 899.98px) {
   /* Stack the copy above the schematic instead of beside it. */
   .hero-copy {
     padding-bottom: 340px;
   }
 
-  .grid-3 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .feeds {
+    grid-auto-flow: row;
   }
 
   .strip {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-}
 
-/* Sidebar becomes the top bar */
-@media (max-width: 899.98px) {
-  html {
-    scroll-padding-top: calc(var(--topbar-height) + var(--space-4));
+  .grid-games > *,
+  .grid-games > :nth-child(n + 4) {
+    grid-column: span 3;
   }
 
-  .sidebar {
-    position: sticky;
-    inset: 0 0 auto;
-    flex-direction: row;
-    align-items: stretch;
-    width: 100%;
-    min-height: var(--topbar-height);
-    border-right: 0;
-    border-bottom: var(--line);
-    overflow: visible;
-  }
-
-  .sidebar-head {
-    display: flex;
-    align-items: center;
-    padding: 0 var(--space-2);
-    border-right: var(--line);
-    border-bottom: 0;
-  }
-
-  .handle {
-    padding: var(--space-1) var(--space-2);
-  }
-
-  .nav {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    padding: var(--space-1);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scrollbar-width: none;
-  }
-
-  .nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav ul {
-    flex-direction: row;
-  }
-
-  .nav a {
-    white-space: nowrap;
-  }
-
-  .sidebar-foot {
-    display: flex;
-    align-items: center;
-    margin: 0;
-    border-top: 0;
-    border-left: var(--line);
-  }
-
-  .sidebar-toggle {
-    padding: var(--space-2);
-  }
-
-  .seal,
-  .build {
-    display: none;
-  }
-
-  .column {
-    max-width: none;
-    min-height: calc(100vh - var(--topbar-height) - 1px);
-    margin-left: 0;
-    border-right: 0;
+  .grid-games > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 
@@ -386,12 +346,28 @@ main {
 }
 
 @media (max-width: 559.98px) {
+  .topbar-head {
+    padding: 0 var(--space-2);
+  }
+
+  .nav {
+    padding-inline: var(--space-1);
+  }
+
+  .nav a {
+    padding-inline: var(--space-3);
+  }
+
   .section {
     padding-block: var(--space-7);
   }
 
-  .grid-3,
-  .grid-2 {
+  .grid-games > *,
+  .grid-games > :nth-child(n + 4) {
+    grid-column: 1 / -1;
+  }
+
+  .grid-clips {
     grid-template-columns: minmax(0, 1fr);
   }
 

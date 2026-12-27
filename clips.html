@@ -25,38 +25,26 @@
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
 
-  <header class="sidebar">
-    <div class="sidebar-head">
+  <header class="topbar">
+    <div class="topbar-head">
       <a class="handle" href="index.html"><span class="dot" data-live="false" aria-hidden="true">●</span>skippers_ds</a>
     </div>
     <nav class="nav" aria-label="Main">
       <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="games.html">Games</a></li>
-          <li><a href="clips.html" aria-current="page">Clips</a></li>
-          <li><a href="links.html">Links</a></li>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="games.html">Games</a></li>
+        <li><a href="clips.html" aria-current="page">Clips</a></li>
+        <li><a href="links.html">Links</a></li>
       </ul>
     </nav>
-    <div class="sidebar-foot">
-      <div class="seal">
-        <!-- gear-seal -->
-        <svg class="art draw gear-seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
-          <path class="line" d="M19.72 5.15L20.31 1.07L23.69 1.07L24.28 5.15L27.25 5.83L29.56 2.41L32.61 3.88L31.37 7.81L33.75 9.71L37.31 7.62L39.42 10.27L36.59 13.28L37.92 16.03L42.03 15.69L42.78 18.99L38.93 20.48L38.93 23.52L42.78 25.01L42.03 28.31L37.92 27.97L36.59 30.72L39.42 33.73L37.31 36.38L33.75 34.29L31.37 36.19L32.61 40.12L29.56 41.59L27.25 38.17L24.28 38.85L23.69 42.93L20.31 42.93L19.72 38.85L16.75 38.17L14.44 41.59L11.39 40.12L12.63 36.19L10.25 34.29L6.69 36.38L4.58 33.73L7.41 30.72L6.08 27.97L1.97 28.31L1.22 25.01L5.07 23.52L5.07 20.48L1.22 18.99L1.97 15.69L6.08 16.03L7.41 13.28L4.58 10.27L6.69 7.62L10.25 9.71L12.63 7.81L11.39 3.88L14.44 2.41L16.75 5.83Z" pathLength="1" style="--i:0"/>
-          <circle class="line" cx="22" cy="22" r="12" pathLength="1" style="--i:1"/>
-          <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
-          <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
-        </svg>
-      </div>
-      <div class="sidebar-toggle">
-        <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
-          <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
-          <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
-          <span class="toggle-label">Light theme</span>
-          <span class="toggle-state when-dark">Off</span>
-          <span class="toggle-state when-light">On</span>
-        </button>
-      </div>
-      <p class="build">build 0.1.0 — frontend only</p>
+    <div class="topbar-toggle">
+      <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+        <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
+        <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+        <span class="toggle-label">Light theme</span>
+        <span class="toggle-state when-dark">Off</span>
+        <span class="toggle-state when-light">On</span>
+      </button>
     </div>
   </header>
 
@@ -70,7 +58,7 @@
       <section class="section" aria-labelledby="recent">
         <h2 id="recent">Recent</h2>
         <!-- Add href, target="_blank" and rel="noopener" to a card to make it a link; hover and focus styles switch on by themselves. -->
-        <div class="grid grid-2">
+        <div class="grid grid-clips">
           <a class="card">
             <div class="thumb">
               <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
@@ -164,7 +152,16 @@
     </main>
 
     <footer class="footer">
-      <p>skippers_ds</p>
+      <div class="footer-mark">
+        <!-- gear-seal -->
+        <svg class="art draw gear-seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <path class="line" d="M19.72 5.15L20.31 1.07L23.69 1.07L24.28 5.15L27.25 5.83L29.56 2.41L32.61 3.88L31.37 7.81L33.75 9.71L37.31 7.62L39.42 10.27L36.59 13.28L37.92 16.03L42.03 15.69L42.78 18.99L38.93 20.48L38.93 23.52L42.78 25.01L42.03 28.31L37.92 27.97L36.59 30.72L39.42 33.73L37.31 36.38L33.75 34.29L31.37 36.19L32.61 40.12L29.56 41.59L27.25 38.17L24.28 38.85L23.69 42.93L20.31 42.93L19.72 38.85L16.75 38.17L14.44 41.59L11.39 40.12L12.63 36.19L10.25 34.29L6.69 36.38L4.58 33.73L7.41 30.72L6.08 27.97L1.97 28.31L1.22 25.01L5.07 23.52L5.07 20.48L1.22 18.99L1.97 15.69L6.08 16.03L7.41 13.28L4.58 10.27L6.69 7.62L10.25 9.71L12.63 7.81L11.39 3.88L14.44 2.41L16.75 5.83Z" pathLength="1" style="--i:0"/>
+          <circle class="line" cx="22" cy="22" r="12" pathLength="1" style="--i:1"/>
+          <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
+          <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
+        </svg>
+        <p>skippers_ds<br>build 0.2.0 — frontend only</p>
+      </div>
       <a href="#content">Back to top</a>
     </footer>
   </div>
