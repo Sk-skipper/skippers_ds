@@ -33,11 +33,11 @@
 
   /* Type */
   --font: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
-  --type-label: 11px;
-  --type-ui: 13px;
-  --type-body: 15px;
-  --type-h2: 28px;
-  --type-h1: 44px;
+  --type-label: 13px;
+  --type-ui: 16px;
+  --type-body: 18px;
+  --type-h2: 34px;
+  --type-h1: clamp(44px, 5vw, 72px);
   --leading-tight: 1.15;
   --leading-ui: 1.5;
   --leading-body: 1.7;
@@ -50,8 +50,8 @@
 
   /* Structure */
   --line: 1px solid var(--hairline);
-  --topbar-height: 56px;
-  --gutter: clamp(20px, 4vw, var(--space-9));
+  --topbar-height: 64px;
+  --gutter: clamp(20px, 2.5vw, var(--space-7));
 
   /* Motion */
   --fast: 100ms linear;

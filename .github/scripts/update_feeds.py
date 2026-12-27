@@ -1,4 +1,4 @@
-"""Fill the "Recently" section of a built index.html with recent activity.
+"""Fill the Watched, Played and Written sections of a built index.html with recent activity.
 
 Runs in the Pages workflow on the copy being deployed, never on the source file.
 Usage: python update_feeds.py _site/index.html
@@ -21,7 +21,7 @@ LETTERBOXD = "https://letterboxd.com/SK_skipper/rss/"
 SUBSTACK = "https://skskipper.substack.com/feed"
 LASTFM = "https://ws.audioscrobbler.com/2.0/"
 LASTFM_USER = "SK_skipper"
-LIMIT = 5
+LIMIT = 6
 NO_COVER = "2a96cbd8b46e442fc41c2b86b821562f"  # Last.fm's grey star
 
 
@@ -66,46 +66,75 @@ def watched():
 def written():
     for item in ET.fromstring(get(SUBSTACK)).iter("item"):
         post = fields(item)
-        cover = item.find("enclosure")
-        image = cover.get("url", "") if cover is not None else ""
-        yield post["title"], day(parsedate_to_datetime(post["pubDate"])), post.get("link", ""), image
+        yield post["title"], day(parsedate_to_datetime(post["pubDate"])), post.get("link", ""), ""
+
+
+def cover(track, artist):
+    """Album cover from Apple's public search, for tracks Last.fm has no picture for."""
+    query = urllib.parse.urlencode({"term": "%s %s" % (artist, track), "entity": "song", "limit": 5})
+    try:
+        songs = json.loads(get("https://itunes.apple.com/search?" + query))["results"]
+    except Exception as error:
+        print("cover lookup: %s" % type(error).__name__)
+        return ""
+    for song in songs:
+        if artist.lower() in song.get("artistName", "").lower():
+            return song.get("artworkUrl100", "").replace("100x100", "600x600")
+    return ""
 
 
 def played():
+    seen = set()
     query = urllib.parse.urlencode({
         "method": "user.getrecenttracks",
         "user": LASTFM_USER,
         "api_key": os.environ["LASTFM_API_KEY"].strip(),
         "format": "json",
-        "limit": LIMIT + 1,
+        "limit": LIMIT * 5,
     })
     for track in json.loads(get(LASTFM + "?" + query))["recenttracks"]["track"]:
         if "date" not in track:
             continue  # playing right now; it would be stale by the time anyone reads it
+        if track["url"] in seen:
+            continue  # on repeat; once is enough
+        seen.add(track["url"])
+        if len(seen) > LIMIT:
+            return
+        artist = track["artist"]["#text"]
+        covers = [image["#text"] for image in track.get("image", []) if image["size"] == "extralarge"]
+        image = covers[0] if covers and covers[0] and NO_COVER not in covers[0] else cover(track["name"], artist)
         when = datetime.fromtimestamp(int(track["date"]["uts"]), timezone.utc)
-        covers = [image["#text"] for image in track.get("image", []) if image["size"] == "large"]
-        image = covers[0] if covers and NO_COVER not in covers[0] else ""
-        yield "%s — %s" % (track["name"], track["artist"]["#text"]), day(when), track["url"], image
+        yield track["name"], "%s · %s" % (artist, day(when)), track["url"], image.replace("/300x300/", "/770x0/")
 
 
-def rows(entries):
+TILE = """          <li>
+            <a class="tile" href="{link}" target="_blank" rel="noopener">
+              {art}
+              <span class="tile-body">
+                <span class="row-name">{title}</span>
+                <span class="row-value">{note}</span>
+              </span>
+            </a>
+          </li>"""
+
+ROW = """            <li>
+              <a class="row" href="{link}" target="_blank" rel="noopener">
+                <span class="row-name">{title}</span>
+                <span class="row-value">{note}</span>
+              </a>
+            </li>"""
+
+
+def build(entries, template):
     out = []
     for title, note, link, image in entries:
         if not link.startswith("https://"):
             continue
-        art = '<span class="thumb-art"></span>'
+        art = '<span class="tile-art"></span>'
         if image.startswith("https://"):
-            art = '<img class="thumb-art" src="%s" alt="" loading="lazy">' % html.escape(image)
-        out.append(
-            '              <li>\n'
-            '                <a class="row row-thumb" href="%s" target="_blank" rel="noopener">\n'
-            '                  %s\n'
-            '                  <span class="row-text">\n'
-            '                    <span class="row-name">%s</span>\n'
-            '                    <span class="row-value">%s</span>\n'
-            '                  </span>\n'
-            '                </a>\n'
-            '              </li>' % (html.escape(link), art, html.escape(title), html.escape(note)))
+            art = '<img class="tile-art" src="%s" alt="" loading="lazy">' % html.escape(image)
+        out.append(template.format(
+            link=html.escape(link), title=html.escape(title), note=html.escape(note), art=art))
         if len(out) == LIMIT:
             break
     return "\n".join(out)
@@ -120,12 +149,13 @@ def main(path):
         page = f.read()
     live = None
 
-    for name, source in (("watched", watched), ("written", written), ("played", played)):
+    for name, source, template in (
+            ("watched", watched, TILE), ("played", played, TILE), ("written", written, ROW)):
         if name == "played" and not os.environ.get("LASTFM_API_KEY", "").strip():
             print("played: no LASTFM_API_KEY secret, panel stays hidden")
             continue
         try:
-            body = rows(source())
+            body = build(source(), template)
             print("%s: %d entries" % (name, body.count("<li>")))
         except Exception as error:  # one broken feed must not stop the deploy
             print("::warning::%s: %s: %s" % (name, type(error).__name__, error))
@@ -136,6 +166,8 @@ def main(path):
                     live = ""
             old = block(name).search(live)
             body = old.group(2) if old else ""
+            if template is TILE and "tile" not in body:
+                body = ""
         if not body:
             continue
         page = block(name).sub(lambda m: m.group(1) + body + m.group(3), page)

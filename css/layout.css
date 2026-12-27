@@ -139,7 +139,7 @@ main {
 
 /* Content area. Each one is closed off by a hairline across the full page. */
 .section {
-  padding: var(--space-8) var(--gutter);
+  padding: var(--space-7) var(--gutter);
 }
 
 .section + .section,
@@ -162,7 +162,7 @@ main {
 .hero {
   position: relative;
   isolation: isolate;
-  min-height: 400px;
+  min-height: 420px;
   overflow: hidden;
 }
 
@@ -201,7 +201,7 @@ main {
 }
 
 .split-panel {
-  padding: var(--space-8) var(--space-6);
+  padding: var(--space-7) var(--space-6);
 }
 
 .split-panel:first-child {
@@ -244,17 +244,25 @@ main {
 
 /* Player takes the room, chat keeps a fixed readable width. */
 .stage {
-  grid-template-columns: minmax(0, 1fr) 360px;
+  grid-template-columns: minmax(0, 1fr) 400px;
 }
 
 .strip {
   grid-template-columns: repeat(6, minmax(0, 1fr));
 }
 
-/* One equal column per visible feed, so a hidden one leaves no gap. */
-.feeds {
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
+/* Artwork rows: films and albums six across, games five across. */
+.tiles {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+/* A lone text link (the fallback) takes the whole row; a lone picture keeps its size. */
+.tiles > :only-child:not(:has(.tile-art)) {
+  grid-column: 1 / -1;
+}
+
+.tiles-games {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
 }
 
 .footer {
@@ -296,7 +304,7 @@ main {
   }
 
   .stage {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 320px;
   }
 }
 
@@ -310,8 +318,21 @@ main {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .feeds {
-    grid-auto-flow: row;
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  /* Three on top, two wider ones beneath. */
+  .tiles-games {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+
+  .tiles-games > * {
+    grid-column: span 2;
+  }
+
+  .tiles-games > :nth-child(n + 4) {
+    grid-column: span 3;
   }
 
   .strip {
@@ -369,6 +390,20 @@ main {
 
   .grid-clips {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .tiles,
+  .tiles-games {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tiles-games > *,
+  .tiles-games > :nth-child(n + 4) {
+    grid-column: auto;
+  }
+
+  .tiles-games > :last-child {
+    grid-column: 1 / -1;
   }
 
   .strip {

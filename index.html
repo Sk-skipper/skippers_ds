@@ -142,6 +142,89 @@
         </div>
       </section>
 
+      <section class="section" aria-labelledby="games">
+        <h2 id="games">Games</h2>
+        <ul class="grid tiles tiles-games">
+          <li>
+            <a class="tile" href="games.html#factorio">
+              <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/427520/library_600x900_2x.jpg" alt="" loading="lazy">
+              <span class="tile-body">
+                <span class="row-name">Factorio</span>
+                <span class="row-value">TODO h</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="games.html#minecraft">
+              <img class="tile-art" src="https://static-cdn.jtvnw.net/ttv-boxart/27471_IGDB-600x900.jpg" alt="" loading="lazy">
+              <span class="tile-body">
+                <span class="row-name">Minecraft</span>
+                <span class="row-value">TODO h</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="games.html#valheim">
+              <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/892970/library_600x900_2x.jpg" alt="" loading="lazy">
+              <span class="tile-body">
+                <span class="row-name">Valheim</span>
+                <span class="row-value">TODO h</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="games.html#7-days-to-die">
+              <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900_2x.jpg" alt="" loading="lazy">
+              <span class="tile-body">
+                <span class="row-name">7 Days to Die</span>
+                <span class="row-value">TODO h</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="tile" href="games.html#satisfactory">
+              <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/526870/library_600x900_2x.jpg" alt="" loading="lazy">
+              <span class="tile-body">
+                <span class="row-name">Satisfactory</span>
+                <span class="row-value">TODO h</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Watched, Played and Written are filled in at deploy time by .github/scripts/update_feeds.py.
+           The links here are the fallback. -->
+      <section class="section" aria-labelledby="watched" data-feed="watched">
+        <h2 id="watched">Watched</h2>
+        <ul class="grid tiles">
+          <!-- feed:watched -->
+          <li>
+            <a class="tile" href="https://letterboxd.com/SK_skipper/" target="_blank" rel="noopener">
+              <span class="tile-body">
+                <span class="row-name">Open Letterboxd</span>
+              </span>
+            </a>
+          </li>
+          <!-- /feed:watched -->
+        </ul>
+      </section>
+
+      <section class="section" aria-labelledby="played" data-feed="played" hidden>
+        <h2 id="played">Played</h2>
+        <ul class="grid tiles">
+          <!-- feed:played -->
+          <li>
+            <a class="tile" href="https://www.last.fm/user/SK_skipper" target="_blank" rel="noopener">
+              <span class="tile-body">
+                <span class="row-name">Open Last.fm</span>
+              </span>
+            </a>
+          </li>
+          <!-- /feed:played -->
+        </ul>
+      </section>
+
       <div class="split">
         <section class="split-panel" aria-labelledby="now-playing">
           <h2 id="now-playing">Now playing</h2>
@@ -168,86 +251,19 @@
             </li>
           </ul>
         </section>
-        <section class="split-panel" aria-labelledby="games">
-          <h2 id="games">Games</h2>
+        <section class="split-panel" aria-labelledby="written" data-feed="written">
+          <h2 id="written">Written</h2>
           <ul class="rows">
+            <!-- feed:written -->
             <li>
-              <a class="row" href="games.html#factorio">
-                <span class="row-name">Factorio</span>
-                <span class="row-value">TODO h</span>
+              <a class="row" href="https://substack.com/@skskipper" target="_blank" rel="noopener">
+                <span class="row-name">Open Substack</span>
               </a>
             </li>
-            <li>
-              <a class="row" href="games.html#minecraft">
-                <span class="row-name">Minecraft</span>
-                <span class="row-value">TODO h</span>
-              </a>
-            </li>
-            <li>
-              <a class="row" href="games.html#valheim">
-                <span class="row-name">Valheim</span>
-                <span class="row-value">TODO h</span>
-              </a>
-            </li>
-            <li>
-              <a class="row" href="games.html#7-days-to-die">
-                <span class="row-name">7 Days to Die</span>
-                <span class="row-value">TODO h</span>
-              </a>
-            </li>
-            <li>
-              <a class="row" href="games.html#satisfactory">
-                <span class="row-name">Satisfactory</span>
-                <span class="row-value">TODO h</span>
-              </a>
-            </li>
+            <!-- /feed:written -->
           </ul>
-          <a class="button" href="games.html">All games</a>
         </section>
       </div>
-
-      <!-- Filled in at deploy time by .github/scripts/update_feeds.py. These links are the fallback. -->
-      <section class="section" aria-labelledby="recently">
-        <h2 id="recently">Recently</h2>
-        <div class="grid feeds">
-          <section class="feed" data-feed="watched">
-            <h3 class="label">Watched</h3>
-            <ul class="rows">
-              <!-- feed:watched -->
-              <li>
-                <a class="row" href="https://letterboxd.com/SK_skipper/" target="_blank" rel="noopener">
-                  <span class="row-name">Open Letterboxd</span>
-                </a>
-              </li>
-              <!-- /feed:watched -->
-            </ul>
-          </section>
-          <section class="feed" data-feed="written">
-            <h3 class="label">Written</h3>
-            <ul class="rows">
-              <!-- feed:written -->
-              <li>
-                <a class="row" href="https://substack.com/@skskipper" target="_blank" rel="noopener">
-                  <span class="row-name">Open Substack</span>
-                </a>
-              </li>
-              <!-- /feed:written -->
-            </ul>
-          </section>
-          <section class="feed" data-feed="played" hidden>
-            <h3 class="label">Played</h3>
-            <ul class="rows">
-              <!-- feed:played -->
-              <li>
-                <a class="row" href="https://www.last.fm/user/SK_skipper" target="_blank" rel="noopener">
-                  <span class="row-name">Open Last.fm</span>
-                </a>
-              </li>
-              <!-- /feed:played -->
-            </ul>
-          </section>
-        </div>
-      </section>
 
       <section class="section" aria-labelledby="elsewhere">
         <h2 id="elsewhere">Elsewhere</h2>
@@ -286,7 +302,7 @@
           <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
           <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
         </svg>
-        <p>skippers_ds<br>build 0.2.0 — frontend only</p>
+        <p>skippers_ds<br>build 0.3.0 — frontend only</p>
       </div>
       <a href="#content">Back to top</a>
     </footer>

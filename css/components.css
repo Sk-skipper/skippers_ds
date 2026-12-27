@@ -1,4 +1,4 @@
-/* components.css — pill, embeds, card, row, chip, button, toggle, schematic art. */
+/* components.css — pill, embeds, card, tile, row, chip, button, toggle, schematic art. */
 
 /* Label: shared 11px uppercase text */
 .label {
@@ -99,36 +99,27 @@
 }
 
 /* Artwork is greyscale to sit with the rest of the site, and shows its color on hover. */
-.card-art,
-.thumb-art {
+.card-art {
   display: block;
+  width: 100%;
+  height: clamp(200px, 20vw, 400px);
+  border-bottom: var(--line);
   background: var(--raised);
   object-fit: cover;
 }
 
-.card-art {
-  width: 100%;
-  height: clamp(180px, 17vw, 300px);
-  border-bottom: var(--line);
-}
-
 @media (hover: hover) {
   .card-art,
-  .thumb-art {
+  .tile-art {
     filter: grayscale(1);
     transition: filter var(--fast);
   }
 
   .card:hover .card-art,
-  .row:hover .thumb-art,
-  .row:focus-visible .thumb-art {
+  .tile:hover .tile-art,
+  .tile:focus-visible .tile-art {
     filter: none;
   }
-}
-
-.card-art-line {
-  display: grid;
-  place-items: center;
 }
 
 .card-body {
@@ -244,29 +235,6 @@ a.card[href]:active {
   color: var(--text-muted);
 }
 
-/* Row with a poster, album cover or post image */
-.row-thumb {
-  flex-wrap: nowrap;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.row-thumb > .row-text {
-  display: grid;
-  min-width: 0;
-}
-
-.thumb-art {
-  flex: none;
-  width: 48px;
-  height: 48px;
-  border: var(--line);
-}
-
-[data-feed="watched"] .thumb-art {
-  height: 72px;
-}
-
 .rows-large .row {
   padding: var(--space-5);
 }
@@ -300,25 +268,55 @@ a.row[href]:active {
   text-decoration: line-through;
 }
 
-/* Feed panel: a label over a row list that uses the panel as its frame */
-.feed {
-  min-width: 0;
+/* Artwork tile: film poster, album cover or game box */
+.tile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
   background: var(--panel);
+  transition: background-color var(--fast);
 }
 
-.feed .label {
-  padding: var(--space-3) var(--space-4);
+.tile:hover {
+  background: var(--raised);
+}
+
+.tile:active {
+  background: var(--hairline);
+}
+
+.tile-art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
   border-bottom: var(--line);
+  background: var(--raised);
+  object-fit: cover;
 }
 
-/* The -1px lets the last row's rule land on the frame instead of doubling it. */
-.feed .rows {
-  margin-bottom: -1px;
-  border: 0;
+[data-feed="played"] .tile-art {
+  aspect-ratio: 1;
 }
 
-.feed .rows > li:last-child {
-  border-bottom: var(--line);
+.tile-body {
+  display: grid;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  font-size: var(--type-ui);
+  line-height: var(--leading-ui);
+}
+
+/* The wider games in the smaller layouts get a wider crop. */
+@media (max-width: 899.98px) {
+  .tiles-games > :nth-child(n + 4) .tile-art {
+    aspect-ratio: 1;
+  }
+}
+
+@media (max-width: 559.98px) {
+  .tiles-games > :nth-child(4) .tile-art {
+    aspect-ratio: 2 / 3;
+  }
 }
 
 /* Socials strip cell */
@@ -346,6 +344,7 @@ a.row[href]:active {
 /* Lift focused cells so a neighbour never paints over the ring. */
 a.card:focus-visible,
 a.row:focus-visible,
+.tile:focus-visible,
 .cell:focus-visible {
   position: relative;
   z-index: 1;
