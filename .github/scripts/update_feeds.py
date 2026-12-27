@@ -69,18 +69,28 @@ def written():
         yield post["title"], day(parsedate_to_datetime(post["pubDate"])), post.get("link", ""), ""
 
 
-def cover(track, artist):
-    """Album cover from Apple's public search: sharper than Last.fm's, which is the fallback."""
-    query = urllib.parse.urlencode({"term": "%s %s" % (artist, track), "entity": "song", "limit": 5})
+def plain(text):
+    """Lowercase letters and digits only, without "(feat. ...)" or "[Remastered]"."""
+    return re.sub(r"[^a-z0-9]", "", re.sub(r"[(\[].*?[)\]]", "", text.lower()))
+
+
+def cover(track, artist, album):
+    """Album cover from Apple's public search: sharper than Last.fm's, which is the fallback.
+
+    Only the same song by the same artist counts, and the same album wins if it is listed.
+    """
+    query = urllib.parse.urlencode({"term": "%s %s" % (artist, track), "entity": "song", "limit": 25})
     try:
         songs = json.loads(get("https://itunes.apple.com/search?" + query))["results"]
     except Exception as error:
         print("cover lookup: %s" % type(error).__name__)
-        return ""
-    for song in songs:
-        if artist.lower() in song.get("artistName", "").lower():
-            return song.get("artworkUrl100", "").replace("100x100", "600x600")
-    return ""
+        return "", False
+    matches = [song for song in songs
+               if plain(song.get("trackName", "")) == plain(track)
+               and plain(artist) in plain(song.get("artistName", ""))]
+    same_album = [song for song in matches if album and plain(song.get("collectionName", "")) == plain(album)]
+    best = (same_album or matches or [{}])[0]
+    return best.get("artworkUrl100", "").replace("100x100", "600x600"), bool(same_album)
 
 
 def played():
@@ -101,10 +111,13 @@ def played():
         if len(seen) > LIMIT:
             return
         artist = track["artist"]["#text"]
-        covers = [image["#text"] for image in track.get("image", []) if image["size"] == "extralarge"]
-        image = cover(track["name"], artist)
-        if not image and covers and NO_COVER not in covers[0]:
-            image = covers[0]
+        covers = [image["#text"] for image in track.get("image", [])
+                  if image["size"] == "extralarge" and image["#text"] and NO_COVER not in image["#text"]]
+        image, same_album = cover(track["name"], artist, track.get("album", {}).get("#text", ""))
+        if covers and not same_album:
+            image = covers[0]  # Last.fm knows which album was played
+        print("  cover: %s: %s" % (track["name"], "album match" if same_album else
+                                   "last.fm" if covers else "song match" if image else "none"))
         when = datetime.fromtimestamp(int(track["date"]["uts"]), timezone.utc)
         yield track["name"], "%s · %s" % (artist, day(when)), track["url"], image
 
