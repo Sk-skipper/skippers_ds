@@ -1,9 +1,10 @@
-"""Fill the Watched, Played and Written sections of a built index.html with recent activity.
+"""Fill the built pages with recent activity: films, music, posts, games and hours played.
 
-Runs in the Pages workflow on the copy being deployed, never on the source file.
-Usage: python update_feeds.py _site/index.html
+Runs in the Pages workflow on the copy being deployed, never on the source files.
+Usage: python update_feeds.py _site
 Each feed replaces what sits between its <!-- feed:NAME --> markers. If a feed
-can't be read, the block already on the live site is kept.
+can't be read, the block already on the live site is kept. Game hours go into the
+elements marked data-hours and data-last, by Steam app number.
 """
 import html
 import json
@@ -21,6 +22,8 @@ LETTERBOXD = "https://letterboxd.com/SK_skipper/rss/"
 SUBSTACK = "https://skskipper.substack.com/feed"
 LASTFM = "https://ws.audioscrobbler.com/2.0/"
 LASTFM_USER = "SK_skipper"
+STEAM = "https://api.steampowered.com/IPlayerService/"
+STEAM_ID = "76561198723837377"
 LIMIT = 6
 NO_COVER = "2a96cbd8b46e442fc41c2b86b821562f"  # Last.fm's grey star
 
@@ -61,6 +64,48 @@ def watched():
         if film.get("watchedDate"):
             note.append(day(datetime.strptime(film["watchedDate"], "%Y-%m-%d")))
         yield title, " · ".join(note), film.get("link", ""), picture(film.get("description", ""))
+
+
+def hours(minutes):
+    value = minutes / 60
+    return "%.1f h" % value if 0 < value < 10 else "%s h" % format(round(value), ",")
+
+
+def steam_games(method, **options):
+    query = urllib.parse.urlencode(dict(
+        options, key=os.environ["STEAM_API_KEY"].strip(), steamid=STEAM_ID, format="json"))
+    return json.loads(get(STEAM + method + "/v1/?" + query))["response"]
+
+
+def library():
+    """Every owned game by app number."""
+    found = steam_games("GetOwnedGames", include_appinfo=1, include_played_free_games=1)
+    if not found.get("games"):
+        raise ValueError("no games returned; are game details public?")
+    return {str(game["appid"]): game for game in found["games"]}
+
+
+def steam(owned):
+    """Games from the last two weeks, or the most played ones when there are none."""
+    recent = steam_games("GetRecentlyPlayedGames").get("games", [])
+    if recent:
+        entries = [(game, "%s in 2 weeks" % hours(game["playtime_2weeks"])) for game in recent]
+    else:
+        ranked = sorted(owned.values(), key=lambda game: -game["playtime_forever"])
+        entries = [(game, "%s total" % hours(game["playtime_forever"])) for game in ranked]
+    for game, note in entries:
+        yield game["name"], note, "https://store.steampowered.com/app/%d/" % game["appid"], ""
+
+
+def fill(page, name, values):
+    """Put values into the elements marked data-NAME="app number"."""
+    def swap(match):
+        return match.group(1) + html.escape(values.get(match.group(2), match.group(3)))
+    return re.sub(r'(data-%s="(\d+)">)([^<]*)' % name, swap, page)
+
+
+def current(page, name):
+    return dict(re.findall(r'data-%s="(\d+)">([^<]*)' % name, page))
 
 
 def written():
@@ -159,37 +204,68 @@ def block(name):
     return re.compile(r"(<!-- feed:%s -->\n)(.*?)(\n *<!-- /feed:%s -->)" % (name, name), re.S)
 
 
-def main(path):
-    with open(path, encoding="utf-8") as f:
-        page = f.read()
-    live = None
+def main(folder):
+    files = [os.path.join(folder, name) for name in ("index.html", "games.html")]
+    pages = []
+    for file in files:
+        with open(file, encoding="utf-8") as f:
+            pages.append(f.read())
+    live = {}
 
-    for name, source, template in (
-            ("watched", watched, TILE), ("played", played, TILE), ("written", written, ROW)):
-        if name == "played" and not os.environ.get("LASTFM_API_KEY", "").strip():
-            print("played: no LASTFM_API_KEY secret, panel stays hidden")
-            continue
+    def live_page(name):
+        if name not in live:
+            try:
+                live[name] = get(LIVE + name).decode("utf-8")
+            except Exception:
+                live[name] = ""
+        return live[name]
+
+    def have(secret):
+        if os.environ.get(secret, "").strip():
+            return True
+        print("no %s secret, skipping" % secret)
+        return False
+
+    def failed(name, error):  # one broken feed must not stop the deploy
+        print("::warning::%s: %s: %s" % (name, type(error).__name__, error))
+
+    # Hours and last-played dates
+    owned = {}
+    if have("STEAM_API_KEY"):
+        try:
+            owned = library()
+            played_for = {app: hours(game["playtime_forever"]) for app, game in owned.items()}
+            last = {app: day(datetime.fromtimestamp(game["rtime_last_played"], timezone.utc))
+                    for app, game in owned.items() if game.get("rtime_last_played")}
+            for app in current(pages[1], "hours"):
+                print("hours: %s: %s, last %s" % (app, played_for.get(app, "not owned"), last.get(app, "?")))
+        except Exception as error:
+            failed("hours", error)
+            played_for = current(live_page("games.html"), "hours")
+            last = current(live_page("games.html"), "last")
+        pages = [fill(fill(page, "hours", played_for), "last", last) for page in pages]
+
+    sources = [("watched", watched, TILE), ("written", written, ROW)]
+    if have("LASTFM_API_KEY"):
+        sources.append(("played", played, TILE))
+    if have("STEAM_API_KEY"):
+        sources.append(("steam", lambda: steam(owned), ROW))
+
+    for name, source, template in sources:
         try:
             body = build(source(), template)
             print("%s: %d entries" % (name, body.count("<li>")))
-        except Exception as error:  # one broken feed must not stop the deploy
-            print("::warning::%s: %s: %s" % (name, type(error).__name__, error))
-            if live is None:
-                try:
-                    live = get(LIVE).decode("utf-8")
-                except Exception:
-                    live = ""
-            old = block(name).search(live)
+        except Exception as error:
+            failed(name, error)
+            old = block(name).search(live_page("index.html"))
             body = old.group(2) if old else ""
-            if template is TILE and "tile" not in body:
-                body = ""
-        if not body:
-            continue
-        page = block(name).sub(lambda m: m.group(1) + body + m.group(3), page)
-        page = page.replace('data-feed="%s" hidden' % name, 'data-feed="%s"' % name)
+        if body:
+            pages[0] = block(name).sub(lambda m: m.group(1) + body + m.group(3), pages[0])
+            pages[0] = pages[0].replace('data-feed="%s" hidden' % name, 'data-feed="%s"' % name)
 
-    with open(path, "w", encoding="utf-8") as f:
-        f.write(page)
+    for file, page in zip(files, pages):
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(page)
 
 
 if __name__ == "__main__":

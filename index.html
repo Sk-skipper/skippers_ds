@@ -150,7 +150,7 @@
               <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/427520/library_600x900_2x.jpg" alt="" loading="lazy">
               <span class="tile-body">
                 <span class="row-name">Factorio</span>
-                <span class="row-value">TODO h</span>
+                <span class="row-value" data-hours="427520">TODO h</span>
               </span>
             </a>
           </li>
@@ -168,7 +168,7 @@
               <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/892970/library_600x900_2x.jpg" alt="" loading="lazy">
               <span class="tile-body">
                 <span class="row-name">Valheim</span>
-                <span class="row-value">TODO h</span>
+                <span class="row-value" data-hours="892970">TODO h</span>
               </span>
             </a>
           </li>
@@ -177,7 +177,7 @@
               <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/251570/library_600x900_2x.jpg" alt="" loading="lazy">
               <span class="tile-body">
                 <span class="row-name">7 Days to Die</span>
-                <span class="row-value">TODO h</span>
+                <span class="row-value" data-hours="251570">TODO h</span>
               </span>
             </a>
           </li>
@@ -186,14 +186,14 @@
               <img class="tile-art" src="https://cdn.cloudflare.steamstatic.com/steam/apps/526870/library_600x900_2x.jpg" alt="" loading="lazy">
               <span class="tile-body">
                 <span class="row-name">Satisfactory</span>
-                <span class="row-value">TODO h</span>
+                <span class="row-value" data-hours="526870">TODO h</span>
               </span>
             </a>
           </li>
         </ul>
       </section>
 
-      <!-- Watched, Played and Written are filled in at deploy time by .github/scripts/update_feeds.py.
+      <!-- Watched, Played, On Steam, Written and the game hours are filled in at deploy time by .github/scripts/update_feeds.py.
            The links here are the fallback. -->
       <section class="section" aria-labelledby="watched" data-feed="watched">
         <h2 id="watched">Watched</h2>
@@ -226,29 +226,16 @@
       </section>
 
       <div class="split">
-        <section class="split-panel" aria-labelledby="now-playing">
-          <h2 id="now-playing">Now playing</h2>
+        <section class="split-panel" aria-labelledby="steam" data-feed="steam">
+          <h2 id="steam">On Steam</h2>
           <ul class="rows">
-            <li class="row">
-              <span class="row-name">TODO: current game</span>
-              <span class="row-value">Now</span>
+            <!-- feed:steam -->
+            <li>
+              <a class="row" href="https://steamcommunity.com/profiles/76561198723837377/" target="_blank" rel="noopener">
+                <span class="row-name">Open Steam</span>
+              </a>
             </li>
-            <li class="row">
-              <span class="row-name">TODO: past stream title</span>
-              <span class="row-value">TODO: date</span>
-            </li>
-            <li class="row">
-              <span class="row-name">TODO: past stream title</span>
-              <span class="row-value">TODO: date</span>
-            </li>
-            <li class="row">
-              <span class="row-name">TODO: past stream title</span>
-              <span class="row-value">TODO: date</span>
-            </li>
-            <li class="row">
-              <span class="row-name">TODO: past stream title</span>
-              <span class="row-value">TODO: date</span>
-            </li>
+            <!-- /feed:steam -->
           </ul>
         </section>
         <section class="split-panel" aria-labelledby="written" data-feed="written">
