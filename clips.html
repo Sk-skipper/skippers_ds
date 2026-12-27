@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clips — skippers_ds</title>
+  <meta name="description" content="Clips from the skippers_ds stream.">
+  <!-- Runs before any CSS so a saved light theme never flashes dark. -->
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Loaded without blocking: offline or on a slow network the fallback fonts show at once. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="sidebar">
+    <div class="sidebar-head">
+      <a class="handle" href="index.html"><span class="dot" data-live="false" aria-hidden="true">●</span>skippers_ds</a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="clips.html" aria-current="page">Clips</a></li>
+          <li><a href="links.html">Links</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-toggle">
+        <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+          <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
+          <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+          <span class="toggle-label">Light theme</span>
+          <span class="toggle-state when-dark">Off</span>
+          <span class="toggle-state when-light">On</span>
+        </button>
+      </div>
+      <p class="build">build 0.1.0 — frontend only</p>
+    </div>
+  </header>
+
+  <div class="column">
+    <main id="content" tabindex="-1">
+      <section class="section">
+        <h1>Clips</h1>
+        <p class="lead">TODO: one sentence about which moments end up here.</p>
+      </section>
+
+      <section class="section" aria-labelledby="recent">
+        <h2 id="recent">Recent</h2>
+        <!-- Add href, target="_blank" and rel="noopener" to a card to make it a link; hover and focus styles switch on by themselves. -->
+        <div class="grid grid-2">
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+          <a class="card">
+            <div class="thumb">
+              <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M13 9v22l18-11Z"/></svg>
+              <span class="chip">0:00</span>
+            </div>
+            <div class="clip-body">
+              <h3>TODO: clip title</h3>
+              <p class="clip-date">TODO: date</p>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>skippers_ds</p>
+      <a href="#content">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>

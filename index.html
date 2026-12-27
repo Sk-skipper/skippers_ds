@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>skippers_ds</title>
+  <meta name="description" content="skippers_ds — streams, clips and links.">
+  <!-- Runs before any CSS so a saved light theme never flashes dark. -->
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Loaded without blocking: offline or on a slow network the fallback fonts show at once. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="sidebar">
+    <div class="sidebar-head">
+      <a class="handle" href="index.html"><span class="dot" data-live="false" aria-hidden="true">●</span>skippers_ds</a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="games.html">Games</a></li>
+          <li><a href="clips.html">Clips</a></li>
+          <li><a href="links.html">Links</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-toggle">
+        <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+          <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
+          <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+          <span class="toggle-label">Light theme</span>
+          <span class="toggle-state when-dark">Off</span>
+          <span class="toggle-state when-light">On</span>
+        </button>
+      </div>
+      <p class="build">build 0.1.0 — frontend only</p>
+    </div>
+  </header>
+
+  <div class="column">
+    <main id="content" tabindex="-1">
+      <section class="section">
+        <h1>skippers_ds</h1>
+        <p class="lead">Plays factory games. The factory is not finished.</p>
+        <!-- Set data-live="true" and change the text to LIVE when streaming. -->
+        <p class="hero-status"><span class="pill" data-live="false"><span aria-hidden="true">●</span>Offline</span></p>
+        <!-- Replace this div's contents with the stream embed. -->
+        <div class="player hero-player">
+          <p class="label">Player embed — TODO</p>
+        </div>
+      </section>
+
+      <div class="split">
+        <section class="split-panel" aria-labelledby="now-playing">
+          <h2 id="now-playing">Now playing</h2>
+          <ul class="rows">
+            <li class="row">
+              <span class="row-name">TODO: current game</span>
+              <span class="row-value">Now</span>
+            </li>
+            <li class="row">
+              <span class="row-name">TODO: past stream title</span>
+              <span class="row-value">TODO: date</span>
+            </li>
+            <li class="row">
+              <span class="row-name">TODO: past stream title</span>
+              <span class="row-value">TODO: date</span>
+            </li>
+            <li class="row">
+              <span class="row-name">TODO: past stream title</span>
+              <span class="row-value">TODO: date</span>
+            </li>
+            <li class="row">
+              <span class="row-name">TODO: past stream title</span>
+              <span class="row-value">TODO: date</span>
+            </li>
+          </ul>
+        </section>
+        <section class="split-panel" aria-labelledby="games">
+          <h2 id="games">Games</h2>
+          <ul class="rows">
+            <li>
+              <a class="row" href="games.html#factorio">
+                <span class="row-name">Factorio</span>
+                <span class="row-value">TODO h</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="games.html#minecraft">
+                <span class="row-name">Minecraft</span>
+                <span class="row-value">TODO h</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="games.html#valheim">
+                <span class="row-name">Valheim</span>
+                <span class="row-value">TODO h</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="games.html#7-days-to-die">
+                <span class="row-name">7 Days to Die</span>
+                <span class="row-value">TODO h</span>
+              </a>
+            </li>
+            <li>
+              <a class="row" href="games.html#satisfactory">
+                <span class="row-name">Satisfactory</span>
+                <span class="row-value">TODO h</span>
+              </a>
+            </li>
+          </ul>
+          <a class="button" href="games.html">All games</a>
+        </section>
+      </div>
+
+      <section class="section" aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Elsewhere</h2>
+        <div class="grid strip">
+          <a class="cell label" href="https://www.twitch.tv/skippers_ds" target="_blank" rel="noopener">Twitch<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="cell label" href="https://www.youtube.com/@skskipper2370" target="_blank" rel="noopener">YouTube<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="cell label" href="https://www.instagram.com/skippers_trxp/" target="_blank" rel="noopener">Instagram<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="cell label" href="https://substack.com/@skskipper" target="_blank" rel="noopener">Substack<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="cell label" href="https://letterboxd.com/SK_skipper/" target="_blank" rel="noopener">Letterboxd<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+          <a class="cell label" href="https://www.last.fm/user/SK_skipper" target="_blank" rel="noopener">Last.fm<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>skippers_ds</p>
+      <a href="#content">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>

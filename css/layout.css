@@ -1,0 +1,349 @@
+/* layout.css — shell, sidebar, main column, responsive. */
+
+/* Skip link: parked above the viewport until focused. */
+.skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-2) var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--raised);
+  font-size: var(--type-ui);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.skip-link:hover {
+  color: var(--accent);
+}
+
+.skip-link:active {
+  background: var(--hairline);
+}
+
+/* Sidebar */
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: var(--sidebar-width);
+  border-right: var(--line);
+  background: var(--panel);
+  overflow-y: auto;
+}
+
+.sidebar-head {
+  padding: var(--space-5) var(--space-3);
+  border-bottom: var(--line);
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  font-size: var(--type-body);
+  font-variant-caps: small-caps;
+  letter-spacing: var(--tracking-caps);
+  white-space: nowrap;
+  transition: color var(--fast);
+}
+
+.handle:hover {
+  color: var(--accent);
+}
+
+.handle:active {
+  background: var(--hairline);
+}
+
+.nav {
+  padding: var(--space-3);
+}
+
+.nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.nav a {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-left: 2px solid transparent;
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  font-size: var(--type-ui);
+  letter-spacing: var(--tracking-label);
+  line-height: var(--leading-ui);
+  text-transform: uppercase;
+  transition: background-color var(--fast), color var(--fast);
+}
+
+.nav a:hover {
+  background: var(--raised);
+  color: var(--text);
+}
+
+.nav a:active {
+  background: var(--hairline);
+}
+
+.nav a[aria-current="page"] {
+  border-left-color: var(--accent);
+  color: var(--text);
+}
+
+.sidebar-foot {
+  margin-top: auto;
+  border-top: var(--line);
+}
+
+.sidebar-toggle {
+  padding: var(--space-3);
+}
+
+.build {
+  padding: var(--space-3) var(--space-5);
+  border-top: var(--line);
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  line-height: var(--leading-ui);
+}
+
+/* Main column */
+.column {
+  display: flex;
+  flex-direction: column;
+  max-width: var(--column-width);
+  min-height: 100vh;
+  margin-left: var(--sidebar-width);
+  border-right: var(--line);
+}
+
+main {
+  flex: 1;
+}
+
+/* Content area. Each one is closed off by a hairline across the full column. */
+.section {
+  padding: var(--space-8) var(--gutter);
+}
+
+.section + .section,
+.section + .split,
+.split + .section {
+  border-top: var(--line);
+}
+
+.lead {
+  max-width: 60ch;
+  margin-top: var(--space-4);
+  color: var(--text-secondary);
+}
+
+.hero-status {
+  margin-top: var(--space-5);
+}
+
+.hero-player {
+  margin-top: var(--space-7);
+}
+
+/* Two panels sharing one seam */
+.split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--panel);
+}
+
+.split-panel {
+  padding: var(--space-8) var(--space-6);
+}
+
+.split-panel:first-child {
+  padding-left: var(--gutter);
+  border-right: var(--line);
+}
+
+.split-panel:last-child {
+  padding-right: var(--gutter);
+}
+
+/* Framed grid. Each cell's border sits on the 1px gap or the frame, so every seam is a single line. */
+.grid {
+  display: grid;
+  gap: 1px;
+  border: var(--line);
+}
+
+.grid > * {
+  margin: -1px;
+  border: var(--line);
+}
+
+.grid-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.strip {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  padding: var(--space-5) var(--gutter);
+  border-top: var(--line);
+  color: var(--text-muted);
+  font-size: var(--type-label);
+  line-height: var(--leading-ui);
+}
+
+.footer a {
+  border-radius: var(--radius);
+  color: var(--text-secondary);
+  transition: color var(--fast);
+}
+
+.footer a:hover {
+  color: var(--accent);
+}
+
+.footer a:active {
+  background: var(--hairline);
+}
+
+/* Sidebar still showing, column getting narrow */
+@media (max-width: 1099.98px) {
+  .grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .strip {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Sidebar becomes the top bar */
+@media (max-width: 899.98px) {
+  html {
+    scroll-padding-top: calc(var(--topbar-height) + var(--space-4));
+  }
+
+  .sidebar {
+    position: sticky;
+    inset: 0 0 auto;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: var(--topbar-height);
+    border-right: 0;
+    border-bottom: var(--line);
+    overflow: visible;
+  }
+
+  .sidebar-head {
+    display: flex;
+    align-items: center;
+    padding: 0 var(--space-2);
+    border-right: var(--line);
+    border-bottom: 0;
+  }
+
+  .handle {
+    padding: var(--space-1) var(--space-2);
+  }
+
+  .nav {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    padding: var(--space-1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav ul {
+    flex-direction: row;
+  }
+
+  .nav a {
+    white-space: nowrap;
+  }
+
+  .sidebar-foot {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    border-top: 0;
+    border-left: var(--line);
+  }
+
+  .sidebar-toggle {
+    padding: var(--space-2);
+  }
+
+  .build {
+    display: none;
+  }
+
+  .column {
+    max-width: none;
+    min-height: calc(100vh - var(--topbar-height) - 1px);
+    margin-left: 0;
+    border-right: 0;
+  }
+}
+
+@media (max-width: 719.98px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .split-panel,
+  .split-panel:first-child,
+  .split-panel:last-child {
+    padding: var(--space-7) var(--gutter);
+  }
+
+  .split-panel:first-child {
+    border-right: 0;
+    border-bottom: var(--line);
+  }
+}
+
+@media (max-width: 559.98px) {
+  .section {
+    padding-block: var(--space-7);
+  }
+
+  .grid-3,
+  .grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

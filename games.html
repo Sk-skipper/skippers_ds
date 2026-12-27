@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Games — skippers_ds</title>
+  <meta name="description" content="Games played on the skippers_ds stream.">
+  <!-- Runs before any CSS so a saved light theme never flashes dark. -->
+  <script>
+    try {
+      if (localStorage.getItem("theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <!-- Loaded without blocking: offline or on a slow network the fallback fonts show at once. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;display=swap" media="print" onload="this.media='all'">
+  <script src="js/theme.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+
+  <header class="sidebar">
+    <div class="sidebar-head">
+      <a class="handle" href="index.html"><span class="dot" data-live="false" aria-hidden="true">●</span>skippers_ds</a>
+    </div>
+    <nav class="nav" aria-label="Main">
+      <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="games.html" aria-current="page">Games</a></li>
+          <li><a href="clips.html">Clips</a></li>
+          <li><a href="links.html">Links</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="sidebar-toggle">
+        <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
+          <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
+          <svg class="when-light" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06"/></svg>
+          <span class="toggle-label">Light theme</span>
+          <span class="toggle-state when-dark">Off</span>
+          <span class="toggle-state when-light">On</span>
+        </button>
+      </div>
+      <p class="build">build 0.1.0 — frontend only</p>
+    </div>
+  </header>
+
+  <div class="column">
+    <main id="content" tabindex="-1">
+      <section class="section">
+        <h1>Games</h1>
+        <p class="lead">TODO: one sentence about what gets played and how often.</p>
+      </section>
+
+      <section class="section" aria-labelledby="library">
+        <h2 id="library">Library</h2>
+        <div class="grid grid-3">
+          <article class="card card-game" id="factorio">
+            <h3>Factorio</h3>
+            <p class="card-text">TODO: one line about Factorio.</p>
+            <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+          </article>
+          <article class="card card-game" id="minecraft">
+            <h3>Minecraft</h3>
+            <p class="card-text">TODO: one line about Minecraft.</p>
+            <p class="card-meta label"><span>Sandbox</span><span>TODO h</span><span>TODO</span></p>
+          </article>
+          <article class="card card-game" id="valheim">
+            <h3>Valheim</h3>
+            <p class="card-text">TODO: one line about Valheim.</p>
+            <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+          </article>
+          <article class="card card-game" id="7-days-to-die">
+            <h3>7 Days to Die</h3>
+            <p class="card-text">TODO: one line about 7 Days to Die.</p>
+            <p class="card-meta label"><span>Survival</span><span>TODO h</span><span>TODO</span></p>
+          </article>
+          <article class="card card-game" id="satisfactory">
+            <h3>Satisfactory</h3>
+            <p class="card-text">TODO: one line about Satisfactory.</p>
+            <p class="card-meta label"><span>Automation</span><span>TODO h</span><span>TODO</span></p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>skippers_ds</p>
+      <a href="#content">Back to top</a>
+    </footer>
+  </div>
+</body>
+</html>

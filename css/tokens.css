@@ -1,0 +1,90 @@
+/* tokens.css — custom properties: colors, spacing scale, type scale, radii. */
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page: #191919;
+  --panel: #1e1e1e;
+  --raised: #262626;
+  --hairline: #333333;
+
+  /* Text */
+  --text: #dcdcdc;
+  --text-secondary: #a0a0a0;
+  --text-muted: #6e6e6e;
+
+  /* Accent: live state, active nav, focus rings, link hover. Nothing else. */
+  --accent: #e5443f;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 56px;
+  --space-9: 64px;
+
+  /* Type */
+  --font: "JetBrains Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  --type-label: 11px;
+  --type-ui: 13px;
+  --type-body: 15px;
+  --type-h2: 28px;
+  --type-h1: 44px;
+  --leading-tight: 1.15;
+  --leading-ui: 1.5;
+  --leading-body: 1.7;
+  --tracking-label: 0.08em;
+  --tracking-caps: 0.06em;
+
+  /* Radii */
+  --radius: 2px;
+  --radius-panel: 0;
+
+  /* Structure */
+  --line: 1px solid var(--hairline);
+  --sidebar-width: 240px;
+  --topbar-height: 56px;
+  --column-width: 900px;
+  --gutter: var(--space-9);
+
+  /* Motion */
+  --fast: 100ms linear;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --page: #fbfbfb;
+  --panel: #f2f2f2;
+  --raised: #e9e9e9;
+  --hairline: #e0e0e0;
+
+  --text: #1e1e1e;
+  --text-secondary: #4a4a4a;
+  --text-muted: #636363;
+
+  --accent: #cc3330;
+}
+
+@media (max-width: 899.98px) {
+  :root {
+    --gutter: var(--space-6);
+  }
+}
+
+@media (max-width: 559.98px) {
+  :root {
+    --gutter: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --fast: 0ms linear;
+  }
+}
