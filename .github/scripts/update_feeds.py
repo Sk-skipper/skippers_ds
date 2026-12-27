@@ -70,7 +70,7 @@ def written():
 
 
 def cover(track, artist):
-    """Album cover from Apple's public search, for tracks Last.fm has no picture for."""
+    """Album cover from Apple's public search: sharper than Last.fm's, which is the fallback."""
     query = urllib.parse.urlencode({"term": "%s %s" % (artist, track), "entity": "song", "limit": 5})
     try:
         songs = json.loads(get("https://itunes.apple.com/search?" + query))["results"]
@@ -102,9 +102,11 @@ def played():
             return
         artist = track["artist"]["#text"]
         covers = [image["#text"] for image in track.get("image", []) if image["size"] == "extralarge"]
-        image = covers[0] if covers and covers[0] and NO_COVER not in covers[0] else cover(track["name"], artist)
+        image = cover(track["name"], artist)
+        if not image and covers and NO_COVER not in covers[0]:
+            image = covers[0]
         when = datetime.fromtimestamp(int(track["date"]["uts"]), timezone.utc)
-        yield track["name"], "%s · %s" % (artist, day(when)), track["url"], image.replace("/300x300/", "/770x0/")
+        yield track["name"], "%s · %s" % (artist, day(when)), track["url"], image
 
 
 TILE = """          <li>
