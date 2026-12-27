@@ -53,6 +53,10 @@ h3 {
   font-size: var(--type-body);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 ul {
   list-style: none;
 }

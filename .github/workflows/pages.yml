@@ -1,9 +1,12 @@
-# Publishes the site to GitHub Pages on every push to main.
+# Publishes the site to GitHub Pages on every push to main,
+# and every four hours to refresh the "Recently" section.
 name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,10 @@ jobs:
         run: |
           mkdir _site
           cp -r *.html favicon.svg css js _site/
+      - name: Fill in recent activity
+        env:
+          LASTFM_API_KEY: ${{ secrets.LASTFM_API_KEY }}
+        run: python3 .github/scripts/update_feeds.py _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

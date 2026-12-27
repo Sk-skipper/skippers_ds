@@ -208,6 +208,27 @@ a.row[href]:active {
   text-decoration: line-through;
 }
 
+/* Feed panel: a label over a row list that uses the panel as its frame */
+.feed {
+  min-width: 0;
+  background: var(--panel);
+}
+
+.feed .label {
+  padding: var(--space-3) var(--space-4);
+  border-bottom: var(--line);
+}
+
+/* The -1px lets the last row's rule land on the frame instead of doubling it. */
+.feed .rows {
+  margin-bottom: -1px;
+  border: 0;
+}
+
+.feed .rows > li:last-child {
+  border-bottom: var(--line);
+}
+
 /* Socials strip cell */
 .cell {
   display: flex;
@@ -404,7 +425,7 @@ h2:hover::after {
   display: grid;
 }
 
-.grid:not(.strip):not(:has(.card)) {
+.grid:has(+ .empty):not(:has(.card)) {
   display: none;
 }
 
