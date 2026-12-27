@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>skippers_ds</title>
   <meta name="description" content="skippers_ds — streams, clips and links.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <!-- Runs before any CSS so a saved light theme never flashes dark. -->
   <script>
     try {
@@ -37,6 +38,15 @@
       </ul>
     </nav>
     <div class="sidebar-foot">
+      <div class="seal">
+        <!-- gear-seal -->
+        <svg class="art draw gear-seal" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+          <path class="line" d="M19.72 5.15L20.31 1.07L23.69 1.07L24.28 5.15L27.25 5.83L29.56 2.41L32.61 3.88L31.37 7.81L33.75 9.71L37.31 7.62L39.42 10.27L36.59 13.28L37.92 16.03L42.03 15.69L42.78 18.99L38.93 20.48L38.93 23.52L42.78 25.01L42.03 28.31L37.92 27.97L36.59 30.72L39.42 33.73L37.31 36.38L33.75 34.29L31.37 36.19L32.61 40.12L29.56 41.59L27.25 38.17L24.28 38.85L23.69 42.93L20.31 42.93L19.72 38.85L16.75 38.17L14.44 41.59L11.39 40.12L12.63 36.19L10.25 34.29L6.69 36.38L4.58 33.73L7.41 30.72L6.08 27.97L1.97 28.31L1.22 25.01L5.07 23.52L5.07 20.48L1.22 18.99L1.97 15.69L6.08 16.03L7.41 13.28L4.58 10.27L6.69 7.62L10.25 9.71L12.63 7.81L11.39 3.88L14.44 2.41L16.75 5.83Z" pathLength="1" style="--i:0"/>
+          <circle class="line" cx="22" cy="22" r="12" pathLength="1" style="--i:1"/>
+          <circle class="line" cx="22" cy="22" r="4" pathLength="1" style="--i:2"/>
+          <path class="line" d="M22 10V18M22 26V34M10 22H18M26 22H34" pathLength="1" style="--i:3"/>
+        </svg>
+      </div>
       <div class="sidebar-toggle">
         <button class="toggle" type="button" data-theme-toggle aria-label="Light theme" aria-pressed="false">
           <svg class="when-dark" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A6 6 0 0 1 6.4 2.5a6 6 0 1 0 7.1 7.1Z"/></svg>
@@ -52,13 +62,81 @@
 
   <div class="column">
     <main id="content" tabindex="-1">
-      <section class="section">
-        <h1>skippers_ds</h1>
-        <p class="lead">Plays factory games. The factory is not finished.</p>
-        <!-- Set data-live="true" and change the text to LIVE when streaming. -->
-        <p class="hero-status"><span class="pill" data-live="false"><span aria-hidden="true">●</span>Offline</span></p>
+      <section class="hero">
+        <!-- blueprint-grid -->
+        <svg class="art blueprint-grid" width="100%" height="100%" aria-hidden="true">
+          <defs>
+            <pattern id="blueprint" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 .5H.5V40"/></pattern>
+          </defs>
+          <rect class="hatch-area" width="100%" height="100%" fill="url(#blueprint)"/>
+        </svg>
+        <!-- hero-schematic -->
+        <svg class="art draw hero-schematic" width="900" height="430" viewBox="0 0 900 430" aria-hidden="true">
+          <defs>
+            <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="thin" d="M0 0V6"/></pattern>
+          </defs>
+          <path class="line" d="M0 380.5H900" pathLength="1" style="--i:0"/>
+          <path class="line" d="M50 330.5H510M50 350.5H510" pathLength="1" style="--i:1"/>
+          <circle class="line" cx="50" cy="340.5" r="10" pathLength="1" style="--i:2"/>
+          <circle class="line" cx="510" cy="340.5" r="10" pathLength="1" style="--i:3"/>
+          <circle class="line" cx="130" cy="340.5" r="4" pathLength="1" style="--i:4"/>
+          <circle class="line" cx="210" cy="340.5" r="4" pathLength="1" style="--i:5"/>
+          <circle class="line" cx="290" cy="340.5" r="4" pathLength="1" style="--i:6"/>
+          <circle class="line" cx="370" cy="340.5" r="4" pathLength="1" style="--i:7"/>
+          <circle class="line" cx="450" cy="340.5" r="4" pathLength="1" style="--i:8"/>
+          <path class="line" d="M120.5 351V380M130.5 351V380" pathLength="1" style="--i:9"/>
+          <path class="line" d="M280.5 351V380M290.5 351V380" pathLength="1" style="--i:10"/>
+          <path class="line" d="M440.5 351V380M450.5 351V380" pathLength="1" style="--i:11"/>
+          <path class="line" d="M150.5 306.5h24v24h-24Z" pathLength="1" style="--i:12"/>
+          <path class="line" d="M300.5 306.5h24v24h-24Z" pathLength="1" style="--i:13"/>
+          <path class="line" d="M400.5 306.5h24v24h-24Z" pathLength="1" style="--i:14"/>
+          <path class="line" d="M540.5 260.5h120v120h-120Z" pathLength="1" style="--i:15"/>
+          <path class="line" d="M550.5 270.5h100v84h-100Z" pathLength="1" style="--i:16"/>
+          <path class="line" d="M596.59 287.81L597.49 280.64L603.51 280.64L604.41 287.81L609.46 289.16L613.82 283.4L619.04 286.42L616.23 293.07L619.93 296.77L626.58 293.96L629.6 299.18L623.84 303.54L625.19 308.59L632.36 309.49L632.36 315.51L625.19 316.41L623.84 321.46L629.6 325.82L626.58 331.04L619.93 328.23L616.23 331.93L619.04 338.58L613.82 341.6L609.46 335.84L604.41 337.19L603.51 344.36L597.49 344.36L596.59 337.19L591.54 335.84L587.18 341.6L581.96 338.58L584.77 331.93L581.07 328.23L574.42 331.04L571.4 325.82L577.16 321.46L575.81 316.41L568.64 315.51L568.64 309.49L575.81 308.59L577.16 303.54L571.4 299.18L574.42 293.96L581.07 296.77L584.77 293.07L581.96 286.42L587.18 283.4L591.54 289.16Z" pathLength="1" style="--i:17"/>
+          <circle class="line" cx="600.5" cy="312.5" r="10" pathLength="1" style="--i:18"/>
+          <path class="line" d="M600.5 260V230.5H700" pathLength="1" style="--i:19"/>
+          <path class="line" d="M612.5 260V242.5H700" pathLength="1" style="--i:20"/>
+          <path class="line" d="M700.5 380V180.5h90V380" pathLength="1" style="--i:21"/>
+          <path class="line" d="M700.5 180.5C700.5 150 790.5 150 790.5 180.5" pathLength="1" style="--i:22"/>
+          <path class="line" d="M700.5 230.5h90M700.5 280.5h90M700.5 330.5h90" pathLength="1" style="--i:23"/>
+          <path class="line" d="M822.5 380 828.5 130.5h24L858.5 380" pathLength="1" style="--i:24"/>
+          <path class="line" d="M824.5 122.5h32v8h-32Z" pathLength="1" style="--i:25"/>
+          <path class="line" d="M790.5 300.5H824" pathLength="1" style="--i:26"/>
+          <path class="line thin" d="M50.5 270V300M510.5 270V300M50.5 280.5H510.5M46 285l9-9M506 285l9-9" pathLength="1" style="--i:27"/>
+          <text x="280" y="272" text-anchor="middle">SEC. 04 / 1200 mm</text>
+          <path class="hatch-area" fill="url(#hatch)" d="M0 381h900v14H0Z"/>
+        </svg>
+        <!-- steam-drift -->
+        <svg class="art draw steam-drift" width="80" height="72" viewBox="0 0 80 72" aria-hidden="true">
+          <path class="line" d="M34 70C22 56 46 46 34 32S42 12 36 2" pathLength="1" style="--i:0"/>
+          <path class="line" d="M44 70C32 54 58 46 46 30S56 12 50 4" pathLength="1" style="--i:1"/>
+          <path class="line" d="M54 70C44 58 68 50 58 36S66 20 62 12" pathLength="1" style="--i:2"/>
+        </svg>
+        <div class="plates">
+          <!-- rivet-plate -->
+          <svg class="art draw rivet-plate" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="line" d="M4.5 .5h15l4 4v15l-4 4h-15l-4-4v-15Z" pathLength="1" style="--i:0"/>
+            <circle class="line" cx="12" cy="12" r="5" pathLength="1" style="--i:1"/>
+            <path class="line" d="M9 15l6-6" pathLength="1" style="--i:2"/>
+          </svg>
+          <!-- rivet-plate -->
+          <svg class="art draw rivet-plate" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="line" d="M4.5 .5h15l4 4v15l-4 4h-15l-4-4v-15Z" pathLength="1" style="--i:0"/>
+            <circle class="line" cx="12" cy="12" r="5" pathLength="1" style="--i:1"/>
+            <path class="line" d="M9 15l6-6" pathLength="1" style="--i:2"/>
+          </svg>
+        </div>
+        <div class="hero-copy">
+          <h1>skippers_ds</h1>
+          <p class="lead">Plays factory games. The factory is not finished.</p>
+          <!-- Set data-live="true" and change the text to LIVE when streaming. -->
+          <p class="hero-status"><span class="pill" data-live="false"><span aria-hidden="true">●</span>Offline</span></p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Player">
         <!-- Replace this div's contents with the stream embed. -->
-        <div class="player hero-player">
+        <div class="player">
           <p class="label">Player embed — TODO</p>
         </div>
       </section>
@@ -138,6 +216,21 @@
           <a class="cell label" href="https://www.last.fm/user/SK_skipper" target="_blank" rel="noopener">Last.fm<svg width="12" height="12" viewBox="0 0 12 12" role="img" aria-label="opens in new tab"><path d="M3 9 9 3M4 3h5v5"/></svg></a>
         </div>
       </section>
+
+      <div class="plates">
+          <!-- rivet-plate -->
+          <svg class="art draw rivet-plate" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="line" d="M4.5 .5h15l4 4v15l-4 4h-15l-4-4v-15Z" pathLength="1" style="--i:0"/>
+            <circle class="line" cx="12" cy="12" r="5" pathLength="1" style="--i:1"/>
+            <path class="line" d="M9 15l6-6" pathLength="1" style="--i:2"/>
+          </svg>
+          <!-- rivet-plate -->
+          <svg class="art draw rivet-plate" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+            <path class="line" d="M4.5 .5h15l4 4v15l-4 4h-15l-4-4v-15Z" pathLength="1" style="--i:0"/>
+            <circle class="line" cx="12" cy="12" r="5" pathLength="1" style="--i:1"/>
+            <path class="line" d="M9 15l6-6" pathLength="1" style="--i:2"/>
+          </svg>
+      </div>
     </main>
 
     <footer class="footer">

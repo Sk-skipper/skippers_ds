@@ -1,4 +1,4 @@
-/* components.css — pill, card, row, chip, button, toggle. */
+/* components.css — pill, card, row, chip, button, toggle, schematic art. */
 
 /* Label: shared 11px uppercase text */
 .label {
@@ -9,7 +9,7 @@
   text-transform: uppercase;
 }
 
-/* Status dot + pill. Set data-live="true" to turn either one red. */
+/* Status dot + pill. Set data-live="true" to turn the dot red. */
 .dot {
   color: var(--text-muted);
   font-size: var(--type-label);
@@ -36,7 +36,10 @@
 }
 
 .pill[data-live="true"] {
-  border-color: var(--accent);
+  color: var(--text);
+}
+
+.pill[data-live="true"] > span {
   color: var(--accent);
 }
 
@@ -126,9 +129,8 @@ a.card[href]:hover {
   background: var(--raised);
 }
 
-a.card[href]:hover h3,
 a.card[href]:hover .thumb {
-  color: var(--accent);
+  color: var(--text);
 }
 
 a.card[href]:active {
@@ -184,12 +186,12 @@ a.card[href]:active {
 }
 
 a.row[href]:hover {
-  border-left-color: var(--accent);
+  border-left-color: var(--text);
   background: var(--raised);
 }
 
-a.row[href]:hover .row-name {
-  color: var(--accent);
+a.row[href]:hover .row-value {
+  color: var(--text-secondary);
 }
 
 a.row[href]:active {
@@ -221,7 +223,7 @@ a.row[href]:active {
 
 .cell:hover {
   background: var(--raised);
-  color: var(--accent);
+  color: var(--text);
 }
 
 .cell:active {
@@ -251,7 +253,6 @@ a.row:focus-visible,
 
 .button:hover {
   background: var(--hairline);
-  color: var(--accent);
 }
 
 .button:active {
@@ -300,5 +301,149 @@ a.row:focus-visible,
   .toggle-label,
   .toggle-state {
     display: none;
+  }
+}
+
+/* Schematic art: 1px line work in currentColor. Icons elsewhere keep their 1.5px stroke. */
+.art {
+  color: var(--text);
+  stroke-width: 1;
+}
+
+.art .thin {
+  stroke-width: 0.6;
+  opacity: 0.6;
+}
+
+.art .hatch-area {
+  stroke: none;
+}
+
+.art text {
+  fill: currentColor;
+  stroke: none;
+  font-family: var(--font);
+  font-size: var(--type-label);
+}
+
+.hero > .art {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.blueprint-grid {
+  top: -20px;
+  left: -20px;
+  width: calc(100% + 40px);
+  height: calc(100% + 40px);
+  color: var(--draft);
+  opacity: 0.2;
+  /* One whole pixel per step: a sub-pixel drift would blur the 1px lines. */
+  animation: grid-drift 90s steps(20) infinite alternate;
+}
+
+.hero-schematic {
+  right: 0;
+  bottom: 0;
+  opacity: 0.3;
+}
+
+/* Sits on top of the chimney. */
+.steam-drift {
+  right: 18px;
+  bottom: 312px;
+  opacity: 0.15;
+}
+
+.rivet-plate {
+  opacity: 0.4;
+}
+
+.gear-seal {
+  opacity: 0.7;
+  animation: gear-turn 60s linear infinite;
+}
+
+.gear-seal:hover {
+  animation-play-state: paused;
+}
+
+/* Conveyor band. A mask, so the line work takes the text color in either theme. */
+h2::after {
+  --band: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='12' fill='none' stroke='%23000' stroke-linecap='square'%3E%3Cpath d='M0 .5H40M0 11.5H40M27 8.5l5-5'/%3E%3Ccircle cx='10' cy='6' r='3'/%3E%3C/svg%3E");
+  content: "";
+  display: block;
+  height: 12px;
+  margin-top: var(--space-3);
+  background: currentColor;
+  opacity: 0.4;
+  -webkit-mask: var(--band) 0 0 / 40px 12px repeat-x;
+  mask: var(--band) 0 0 / 40px 12px repeat-x;
+  animation: belt 1.2s linear infinite;
+}
+
+h2:hover::after {
+  animation-play-state: paused;
+}
+
+/* Empty state: takes over when a grid has no cards. */
+.empty {
+  display: none;
+  justify-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-5);
+  border: var(--line);
+  color: var(--text-secondary);
+  font-variant-caps: small-caps;
+  letter-spacing: var(--tracking-caps);
+  text-align: center;
+}
+
+.grid:not(:has(.card)) + .empty {
+  display: grid;
+}
+
+.grid:not(.strip):not(:has(.card)) {
+  display: none;
+}
+
+/* Draw-in. theme.js adds is-waiting, then swaps it for is-drawing once, on first view. */
+.draw.is-waiting .line {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.01;
+}
+
+.draw.is-drawing .line {
+  animation: draw-in 400ms linear calc(var(--i) * 40ms) backwards;
+}
+
+@keyframes draw-in {
+  from {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 1.01;
+  }
+  to {
+    stroke-dasharray: 1 1.1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes gear-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes belt {
+  to {
+    -webkit-mask-position: 40px 0;
+    mask-position: 40px 0;
+  }
+}
+
+@keyframes grid-drift {
+  to {
+    transform: translate(20px, 20px);
   }
 }

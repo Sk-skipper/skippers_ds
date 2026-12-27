@@ -19,11 +19,11 @@
 }
 
 .skip-link:hover {
-  color: var(--accent);
+  background: var(--hairline);
 }
 
 .skip-link:active {
-  background: var(--hairline);
+  background: var(--page);
 }
 
 /* Sidebar */
@@ -58,7 +58,7 @@
 }
 
 .handle:hover {
-  color: var(--accent);
+  color: var(--text-secondary);
 }
 
 .handle:active {
@@ -98,13 +98,18 @@
 }
 
 .nav a[aria-current="page"] {
-  border-left-color: var(--accent);
+  border-left-color: var(--text);
   color: var(--text);
 }
 
 .sidebar-foot {
   margin-top: auto;
   border-top: var(--line);
+}
+
+.seal {
+  padding: var(--space-4) var(--space-5);
+  border-bottom: var(--line);
 }
 
 .sidebar-toggle {
@@ -154,8 +159,39 @@ main {
   margin-top: var(--space-5);
 }
 
-.hero-player {
-  margin-top: var(--space-7);
+/* Hero: grid, schematic and steam are layered behind the copy. */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 500px;
+  overflow: hidden;
+}
+
+/* Fades the foot of the schematic into the page. */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 120px;
+  background: linear-gradient(transparent, var(--page));
+}
+
+.hero-copy {
+  padding: var(--space-3) var(--gutter) var(--space-8);
+}
+
+/* Opaque, so grid lines never run through the tagline. */
+.hero-copy .lead {
+  width: fit-content;
+  background: var(--page);
+}
+
+/* Rivet plates at both ends of a row */
+.plates {
+  display: flex;
+  justify-content: space-between;
+  padding: var(--space-3);
 }
 
 /* Two panels sharing one seam */
@@ -221,7 +257,7 @@ main {
 }
 
 .footer a:hover {
-  color: var(--accent);
+  color: var(--text);
 }
 
 .footer a:active {
@@ -230,6 +266,11 @@ main {
 
 /* Sidebar still showing, column getting narrow */
 @media (max-width: 1099.98px) {
+  /* Stack the copy above the schematic instead of beside it. */
+  .hero-copy {
+    padding-bottom: 340px;
+  }
+
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -304,6 +345,7 @@ main {
     padding: var(--space-2);
   }
 
+  .seal,
   .build {
     display: none;
   }

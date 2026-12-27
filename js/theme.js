@@ -1,4 +1,4 @@
-// theme.js — theme toggle, persistence, nav active state.
+// theme.js — theme toggle, persistence, nav active state, one-time line-art draw-in.
 // The saved theme is first applied by the inline script in each page's <head>.
 (function () {
   "use strict";
@@ -49,6 +49,24 @@
       apply(localStorage.getItem(KEY));
     } catch (e) {}
   });
+
+  // Line art draws itself in once, the first time it scrolls into view.
+  // Without this script, or with reduced motion, the art is simply already drawn.
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!still && "IntersectionObserver" in window) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.remove("is-waiting");
+        entry.target.classList.add("is-drawing");
+      });
+    });
+    document.querySelectorAll(".draw").forEach(function (art) {
+      art.classList.add("is-waiting");
+      observer.observe(art);
+    });
+  }
 
   // Nav: match on file name, with or without .html, so it works from disk and on a host.
   function pageName(path) {

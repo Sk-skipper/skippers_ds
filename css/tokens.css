@@ -12,9 +12,12 @@
   /* Text */
   --text: #dcdcdc;
   --text-secondary: #a0a0a0;
-  --text-muted: #6e6e6e;
+  --text-muted: #8a8a8a;
 
-  /* Accent: live state, active nav, focus rings, link hover. Nothing else. */
+  /* Blueprint grid lines */
+  --draft: #6e6e6e;
+
+  /* Accent: the live dot and the focus ring. Nothing else. */
   --accent: #e5443f;
 
   /* Spacing */
@@ -67,6 +70,7 @@
   --text: #1e1e1e;
   --text-secondary: #4a4a4a;
   --text-muted: #636363;
+  --draft: #8a8a8a;
 
   --accent: #cc3330;
 }

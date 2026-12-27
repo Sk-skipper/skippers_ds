@@ -40,11 +40,9 @@ h1 {
   letter-spacing: -0.04em;
 }
 
-/* Section header: small-caps, tracked, full-width rule beneath. */
+/* Section header: small-caps, tracked. The conveyor band beneath is in components.css. */
 h2 {
   margin-bottom: var(--space-5);
-  padding-bottom: var(--space-3);
-  border-bottom: var(--line);
   font-size: var(--type-h2);
   font-weight: 400;
   font-variant-caps: small-caps;
